@@ -1,4 +1,4 @@
-import { skillIds, type StudentProgress } from "../types/progress";
+import { skillIds, section53SkillIds, type StudentProgress } from "../types/progress";
 export const STORAGE_KEY = "algebra-lab.chapter5.progress.v1";
 export function emptyProgress(): StudentProgress {
   return {
@@ -50,6 +50,8 @@ export function parseProgress(raw: string | null): StudentProgress {
     if (
       !skillIds.every((id) => {
         const s = skills[id];
+        // Section 5.3 is an additive v1 upgrade: only its new skill rows may be absent.
+        if (s === undefined && section53SkillIds.some(newId => newId === id)) return true;
         return (
           isRecord(s) &&
           count(s.attempts) &&
@@ -80,8 +82,12 @@ export function parseProgress(raw: string | null): StudentProgress {
       )
     )
       return emptyProgress();
-    // Older v1 saves lack round evidence; retain all existing progress.
-    return { ...p, practiceEvidence: evidence } as unknown as StudentProgress;
+    const upgradedSkills = { ...skills };
+    for (const id of section53SkillIds) {
+      upgradedSkills[id] ??= { attempts: 0, correct: 0, independentAttempts: 0, independentCorrect: 0 };
+    }
+    // Retain scores, IDs, positions and first-answer evidence while adding empty new skills.
+    return { ...p, skills: upgradedSkills, practiceEvidence: evidence } as unknown as StudentProgress;
   } catch {
     return emptyProgress();
   }

@@ -2,7 +2,8 @@ import type { Point, PracticeProblem } from '../../types/practice';
 import { graphCases, eliminationCases, scalingCases, question, systemGraph, withSystem, type EliminationCase } from './chapter5Practice';
 import { combineEquations, formatPoint, formatStandard, formatSystem, lineEquation, scaleEquation, slopeIntercept, solveSystem } from '../../utils/systems';
 import { formatNumber } from '../../utils/linear';
-export const sessionKinds = ['graph', 'elimination', 'scaling'] as const;
+import { substitutionSessions } from './chapter53Sessions';
+export const sessionKinds = ['graph', 'elimination', 'scaling', 'substitution'] as const;
 export type SessionKind = (typeof sessionKinds)[number];
 export const sessionInfo: Record<SessionKind, { title: string; start: string; practiced: string[] }> = {
   graph: { title: '5.1 · Find where two lines meet', start: 'Start by finding the first line’s y-axis crossing.',
@@ -11,6 +12,8 @@ export const sessionInfo: Record<SessionKind, { title: string; start: string; pr
     practiced: ['Eliminating a variable', 'Solving the remaining equation', 'Finding the other variable and checking (x, y)'] },
   scaling: { title: '5.2 · Make matching coefficients', start: 'Start by multiplying every term in an equation.',
     practiced: ['Scaling whole equations', 'Eliminating and solving one variable', 'Finding and checking the ordered pair'] },
+  substitution: { title: '5.3 · Solve by substitution', start: 'Start by replacing a variable with an equal expression.',
+    practiced: ['Replacing a whole expression', 'Solving the one-variable equation', 'Finding and checking both coordinates'] },
 };
 const guided = (...args: Parameters<typeof question>) => ({ ...question(...args), mode: 'guided' as const });
 function attachPoints(problem: PracticeProblem, points: Point[], labels: string[]) {
@@ -91,4 +94,5 @@ export const sessionSets: Record<SessionKind,PracticeProblem[][]> = {
   graph:graphSessions,
   elimination:eliminationCases.map((s,i)=>algebraSession(s,i,false)),
   scaling:scalingCases.map((s,i)=>algebraSession(s,i,true)),
+  substitution:substitutionSessions,
 };

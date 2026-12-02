@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chapter5, lessons, problems, guidedProblems } from '../src/data/chapters/chapter5';
 import { graphCases, countCases, eliminationCases, scalingCases, independentProblems, independentProblemMap, practiceSkills } from '../src/data/chapters/chapter5Practice';
+import { substitutionCases } from '../src/data/chapters/chapter53Practice';
 import { sessionSets, sessionKinds } from '../src/data/chapters/chapter5Sessions';
 import { practiceSupport, supportFor, successFor } from '../src/data/chapters/chapter5Support';
 import { formatPoint, formatStandard, solveSystem, satisfies, combineEquations, scaleEquation, slopeIntercept, type LinearSystem } from '../src/utils/systems';
@@ -31,16 +32,16 @@ function checkProblem(problem:PracticeProblem){
   }
 }
 
-test('only supplied sections 5.1 and 5.2 define six focused lessons with resolved references',()=>{
-  assert.equal(chapter5.number,5);assert.equal(chapter5.topics.length,2);assert.equal(lessons.length,6);
-  assert.equal(lessons.filter(l=>l.section==='5.1').length,3);assert.equal(lessons.filter(l=>l.section==='5.2').length,3);
+test('supplied sections 5.1–5.3 define nine focused lessons with resolved references',()=>{
+  assert.equal(chapter5.number,5);assert.equal(chapter5.topics.length,3);assert.equal(lessons.length,9);
+  assert.equal(lessons.filter(l=>l.section==='5.1').length,3);assert.equal(lessons.filter(l=>l.section==='5.2').length,3);assert.equal(lessons.filter(l=>l.section==='5.3').length,3);
   for(const lesson of lessons){assert.equal(lesson.steps.length,4);assert.match(lesson.source,new RegExp(lesson.section));assert.equal(lesson.support.length,3);
     for(const step of lesson.steps)if('problemIds'in step)for(const id of step.problemIds)assert.ok(problems[id],id);
     assert.equal(lesson.steps[1].type,'example');if(lesson.steps[1].type==='example')assert.equal(lesson.steps[1].revealOneAtATime,true);
   }
 });
-test('36 original independent questions cover six skills evenly and keep choices and hints valid',()=>{
-  assert.equal(independentProblems.length,36);assert.equal(new Set(independentProblems.map(p=>p.id)).size,36);
+test('54 original independent questions cover nine skills evenly and keep choices and hints valid',()=>{
+  assert.equal(independentProblems.length,54);assert.equal(new Set(independentProblems.map(p=>p.id)).size,54);
   for(const skill of practiceSkills){const bank=independentProblems.filter(p=>p.steps[0].skill===skill);assert.equal(bank.length,6);assert.ok(new Set(bank.map(p=>p.steps[0].choices.findIndex(c=>c.id===p.steps[0].answer))).size>1);}
   independentProblems.forEach(checkProblem);guidedProblems.forEach(checkProblem);
 });
@@ -75,12 +76,12 @@ test('independent combining, scaling, and final-pair answers match arithmetic pr
   });
   assert.equal(independentProblemMap['c5-graph-4'].answer,'y = (1/2)x');
 });
-test('all 18 three-move session sets are guided, coherent, and have accurate endpoints',()=>{
+test('all 24 three-move session sets are guided, coherent, and have accurate endpoints',()=>{
   for(const kind of sessionKinds){assert.equal(sessionSets[kind].length,6);for(const [i,moves]of sessionSets[kind].entries()){
     assert.equal(moves.length,3);moves.forEach(p=>{assert.equal(p.mode,'guided');checkProblem(p);});
-    assert.equal(moves[2].answer,formatPoint(kind==='graph'?graphAnswers[i]:kind==='elimination'?eliminationAnswers[i]:scalingAnswers[i]));
+    assert.equal(moves[2].answer,formatPoint(kind==='graph'?graphAnswers[i]:kind==='elimination'?eliminationAnswers[i]:kind==='scaling'?scalingAnswers[i]:substitutionCases[i].solution));
     if(kind==='graph'){assert.equal(moves[0].steps[0].graph?.secondLine,undefined);assert.ok(moves[1].steps[0].graph?.secondLine);assert.ok(moves[2].steps[0].graph?.secondLine);}
-    else moves.forEach(p=>assert.ok(p.steps[0].system));
+    else if(kind!=='substitution')moves.forEach(p=>assert.ok(p.steps[0].system));
   }}
 });
 test('short sessions validate saved bounds, activity, length and finished state',()=>{
@@ -100,8 +101,8 @@ test('paused sessions survive switching activities without touching earlier chap
 });
 test('rounds stay short or balanced and prefer less-seen questions',()=>{
   const short=createRound(practiceSkills[0],{},'short',()=>0.5),mixed=createRound('mixed',{},'mixed',()=>0.5);
-  assert.equal(short.problemIds.length,3);assert.equal(mixed.problemIds.length,6);assert.ok(parseRound(JSON.stringify(short)));assert.ok(parseRound(JSON.stringify(mixed)));
-  assert.equal(new Set(mixed.problemIds.map(id=>independentProblemMap[id].steps[0].skill)).size,6);
+  assert.equal(short.problemIds.length,3);assert.equal(mixed.problemIds.length,9);assert.ok(parseRound(JSON.stringify(short)));assert.ok(parseRound(JSON.stringify(mixed)));
+  assert.equal(new Set(mixed.problemIds.map(id=>independentProblemMap[id].steps[0].skill)).size,9);
   const evidence=Object.fromEntries(short.problemIds.map(id=>['old:'+id+':check','correct' as const]));
   assert.ok(createRound(practiceSkills[0],evidence,'next',()=>0.5).problemIds.every(id=>!short.problemIds.includes(id)));
   assert.equal(parseRound(JSON.stringify({...short,index:4})),null);
@@ -120,7 +121,7 @@ test('refreshes, assistance and retries preserve first-answer evidence and canno
   assert.equal(mastery({attempts:5,correct:4,independentAttempts:5,independentCorrect:4}),80);
 });
 test('support is bite-size, guided and available for every current skill; preferences stay separate',()=>{
-  assert.equal(Object.keys(practiceSupport).length,6);for(const support of Object.values(practiceSupport)){assert.equal(support.moves.length,3);assert.equal(support.example.mode,'guided');checkProblem(support.example);}
+  assert.equal(Object.keys(practiceSupport).length,9);for(const support of Object.values(practiceSupport)){assert.equal(support.moves.length,3);assert.equal(support.example.mode,'guided');checkProblem(support.example);}
   assert.equal(PREFERENCES_KEY,'algebra-lab.preferences.v1');assert.deepEqual(parsePreferences('bad'),defaultPreferences);
   assert.deepEqual(parsePreferences('{"theme":"light","reducedMotion":false,"explanations":"on-request"}'),{theme:'light',reducedMotion:false,explanations:'on-request'});
 });

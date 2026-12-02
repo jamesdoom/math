@@ -63,7 +63,7 @@ export function PracticePage() {
           <span>Understand a little more.</span>
         </h1>
         <p>
-          Sections 5.1 and 5.2. Start with one move, then solve a system.
+          Sections 5.1–5.3. Start with one move, then solve a system.
         </p>
       </div>
       {saveError && (
@@ -87,7 +87,7 @@ export function PracticePage() {
           <section className="lesson-banner">
             <div>
               <span className="tag">A LITTLE OF EVERYTHING</span>
-              <h2>Connect the six skills</h2>
+              <h2>Connect the chapter skills</h2>
               <p>{practiceSkills.length} problems · 1 per skill · clues available</p>
             </div>
             <button className="primary" onClick={() => start("mixed")}>
@@ -133,7 +133,7 @@ export function PracticePage() {
           {complete ? (
             <>
               <span className="tag">ROUND COMPLETE</span>
-              <h2>{round.selection === 'mixed' ? 'You practiced six system-solving skills.' : `You practiced: ${skillLabels[round.selection]}`}</h2>
+              <h2>{round.selection === 'mixed' ? 'You practiced system-solving skills.' : `You practiced: ${skillLabels[round.selection]}`}</h2>
               <p>Using help is part of learning. You can stop here.</p>
               <details className="start-details">
                 <summary>View practice details</summary>

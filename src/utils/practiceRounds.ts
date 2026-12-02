@@ -4,7 +4,7 @@ import {
   practiceSkills,
   type PracticeSkill,
 } from "../data/chapters/chapter5Practice";
-import type { StudentProgress } from "../types/progress";
+import { legacySkillIds, type StudentProgress } from "../types/progress";
 export type PracticeSelection = PracticeSkill | "mixed";
 export interface PracticeRound {
   version: 1;
@@ -65,8 +65,9 @@ export function parseRound(raw: string | null): PracticeRound | null {
         practiceSkills.some((skill) => skill === p.selection)
       ) ||
       !Array.isArray(p.problemIds) ||
-      p.problemIds.length !==
-        (p.selection === "mixed" ? practiceSkills.length : 3) ||
+      !(p.selection === 'mixed'
+        ? p.problemIds.length === legacySkillIds.length || p.problemIds.length === practiceSkills.length
+        : p.problemIds.length === 3) ||
       !p.problemIds.every(
         (id) =>
           typeof id === "string" && Object.hasOwn(independentProblemMap, id),
@@ -88,7 +89,7 @@ export function parseRound(raw: string | null): PracticeRound | null {
     const problemIds: string[] = p.problemIds;
     if (
       p.selection === "mixed" &&
-      !practiceSkills.every(
+      !(problemIds.length === legacySkillIds.length ? legacySkillIds : practiceSkills).every(
         (skill) =>
           problemIds.filter(
             (id) => independentProblemMap[id].steps[0].skill === skill,

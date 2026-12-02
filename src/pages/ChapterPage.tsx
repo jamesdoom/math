@@ -12,8 +12,8 @@ export function ChapterPage() {
       </div>
       <aside className="callout">
         Start with one pair and two checks. Then find shared points on graphs,
-        or eliminate a variable using aligned equations. This path follows only
-        the supplied notes for sections 5.1 and 5.2.
+        eliminate a variable using aligned equations, or replace an equal expression.
+        This path follows the supplied notes for sections 5.1–5.3.
       </aside>
       <div className="topic-grid">
         {chapter5.topics.map((topic, index) => (

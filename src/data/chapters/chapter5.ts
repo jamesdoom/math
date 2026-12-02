@@ -1,10 +1,11 @@
-import type { Chapter, Lesson } from '../../types/curriculum';
-import type { GraphSpec, PracticeProblem } from '../../types/practice';
-import type { SkillId } from '../../types/progress';
+import type { Chapter, Lesson, LessonContent } from '../../types/curriculum';
+import type { PracticeProblem } from '../../types/practice';
 import { independentProblemMap, independentProblems, question, graphCases, countCases, systemGraph, withSystem, scalingCases, eliminationCases } from './chapter5Practice';
 import { sessionSets } from './chapter5Sessions';
+import { section53Contents, section53GuidedParts } from './chapter53Lessons';
 export const source51 = '5.1 notes pg 1-2.pdf · Solving Systems of Equations by Graphing';
 export const source52 = '5.2 notes pg 3-4.pdf · Solving Systems of Equations by Elimination';
+export const source53 = '5.3 notes pg 5-7.pdf · Solving Systems of Equations by Substitution';
 function guided(id: string, parts: PracticeProblem[]): PracticeProblem {
   return { ...parts[0], id, mode:'guided', steps:parts.flatMap((p,i)=>p.steps.map(step=>({...step,id:'step'+i}))),
     answer:parts.at(-1)!.answer, workedSolution:parts.map(p=>p.explanation) };
@@ -57,14 +58,11 @@ export const guidedProblems = [
   guided('c5-guided-eliminate',sessionSets.elimination[0]),
   guided('c5-guided-scale',scaleParts.map(p=>withSystem(p,scalingCases[2]))),
   guided('c5-guided-finish',finishParts.map(p=>withSystem(p,eliminationCases[2]))),
+  ...section53GuidedParts.map(group=>guided(group.id,group.parts)),
 ];
-interface Content {
-  id:string; section:'5.1'|'5.2'; title:string; skill:SkillId; body:string;
-  example:string[]; graph?:GraphSpec; guidedId:string; support:string[];
-}
-function lesson(c:Content):Lesson {
+function lesson(c:LessonContent):Lesson {
   return { id:c.id, section:c.section, title:c.title, description:c.body, skills:[c.skill],
-    source:c.section==='5.1'?source51:source52, support:c.support,
+    source:c.section==='5.1'?source51:c.section==='5.2'?source52:source53, support:c.support,
     steps:[
       {id:'understand',type:'explanation',title:'One idea first',body:c.body},
       {id:'example',type:'example',title:'An example in small steps',body:'Reveal one move at a time. Keep the original equations in view.',lines:c.example,graph:c.graph,revealOneAtATime:true},
@@ -99,12 +97,13 @@ export const lessons:Lesson[]=[
     body:'Elimination finds one variable first. Keep that value visible. Replace it in an ORIGINAL equation, solve for the other variable, and write (x, y). Finally check the pair in BOTH original equations.',
     example:['A: 3x + 2y = 8. B: x + 2y = 4. Subtract B from A: 2x = 4, so x = 2.','Keep x = 2. Use ORIGINAL A: 3(2) + 2y = 8.','6 + 2y = 8. Subtract 6: 2y = 2.','Divide by 2: y = 1. Write the pair in x, y order: (2, 1).','Check A: 3(2) + 2(1) = 8. Check B: 2 + 2(1) = 4.','Both equations are true for the same pair.'],
     guidedId:'c5-guided-finish',support:['One value is only part of the answer. Use it to find the other.','If x = 1 and original A is x + y = 3, replace x: 1 + y = 3, so y = 2.','Write (1, 2), not (2, 1). Check both original rows before calling it a system solution.']}),
+  ...section53Contents.map(lesson),
 ];
 export const problems:Record<string,PracticeProblem>={...independentProblemMap,...Object.fromEntries(guidedProblems.map(p=>[p.id,p]))};
 export const chapter5:Chapter={
-  id:'chapter-5',number:5,title:'Systems of Equations',description:'Sections 5.1 and 5.2 · Graphing and elimination · supplied notes only',
-  topics: (['5.1','5.2'] as const).map(section=>({id:'section-'+section,title:section==='5.1'?'5.1 · Solve systems by graphing':'5.2 · Solve systems by elimination',
-    description:section==='5.1'?'Check shared pairs, graph both lines, and distinguish one, no, or infinitely many solutions.':'Align terms, add or subtract rows, scale whole equations, and complete and check the ordered pair.',
-    objectives:section==='5.1'?['A solution satisfies both equations','Plot and read a shared point','Compare slopes and intercepts']:['Create a zero coefficient','Multiply every term when scaling','Find the second variable and check both'],
+  id:'chapter-5',number:5,title:'Systems of Equations',description:'Sections 5.1–5.3 · Graphing, elimination, and substitution · supplied notes only',
+  topics: (['5.1','5.2','5.3'] as const).map(section=>({id:'section-'+section,title:section==='5.1'?'5.1 · Solve systems by graphing':section==='5.2'?'5.2 · Solve systems by elimination':'5.3 · Solve systems by substitution',
+    description:section==='5.1'?'Check shared pairs, graph both lines, and distinguish one, no, or infinitely many solutions.':section==='5.2'?'Align terms, add or subtract rows, scale whole equations, and complete and check the ordered pair.':'Replace a whole expression, solve one variable at a time, and explain a useful method choice.',
+    objectives:section==='5.1'?['A solution satisfies both equations','Plot and read a shared point','Compare slopes and intercepts']:section==='5.2'?['Create a zero coefficient','Multiply every term when scaling','Find the second variable and check both']:['Use parentheses around replacements','Rearrange first when needed','Solve, check, and compare methods'],
     lessons:lessons.filter(l=>l.section===section)})),
 };

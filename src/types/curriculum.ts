@@ -38,6 +38,10 @@ export interface Lesson {
   supplemental?: boolean;
   support: string[];
 }
+export interface LessonContent {
+  id: string; section: string; title: string; skill: SkillId; body: string;
+  example: string[]; graph?: GraphSpec; guidedId: string; support: string[];
+}
 export interface Topic {
   id: string;
   title: string;

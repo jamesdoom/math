@@ -1,0 +1,66 @@
+import type { LessonContent } from '../../types/curriculum';
+import { buildSubstitutionSteps, methodProblems, substitutionCases } from './chapter53Practice';
+import { question } from './practiceBuilders';
+const context='A: y = −x + 4\nB: 2x − 3y = 3';
+export const section53GuidedParts = [
+  { id:'c5-guided-sub-expressions', parts:[
+    question('c5-g-sub-expression','substitution-expressions',context,
+      'Which WHOLE expression has the same value as y?', '−x + 4',
+      'A says y = −x + 4. Both the signed x-term and the constant belong to the replacement.',
+      [['−x','Keep the +4; it is part of the value equal to y.'],['x + 4','Keep the minus sign on x.']],
+      ['Look at the side of A opposite y.','Read the complete expression, including its signs.']),
+    question('c5-g-sub-replace','substitution-expressions',context+'\nKeep: y = −x + 4.',
+      'Replace y in B. Keep −3 outside the parentheses.', '2x − 3(−x + 4) = 3',
+      'The entire −x + 4 replaces y. The original coefficient −3 still multiplies it.',
+      [['2x − 3(−x) + 4 = 3','The +4 belongs INSIDE the parentheses so −3 multiplies it too.'],['2x + 3(−x + 4) = 3','Keep B’s original negative coefficient −3.']],
+      ['Replace only y, leaving the rest of B unchanged.','Put parentheses around both −x and +4.']),
+    question('c5-g-sub-distribute','substitution-expressions',context+'\nAfter replacing: 2x − 3(−x + 4) = 3',
+      'What happens when −3 multiplies BOTH terms inside?', '2x + 3x − 12 = 3',
+      '−3 times −x is +3x. −3 times +4 is −12. Keep 2x and the right side unchanged.',
+      [['2x + 3x + 4 = 3','Multiply the constant +4 by −3 too.'],['2x − 3x − 12 = 3','A negative times a negative is positive.']],
+      ['Distribute the signed factor to every term.','Use (−3)(−x) and (−3)(4).']),
+  ]},
+  { id:'c5-guided-sub-solve', parts:buildSubstitutionSteps(substitutionCases[4]) },
+  { id:'c5-guided-method', parts:[methodProblems[0],methodProblems[2],methodProblems[4]] },
+];
+export const section53Contents:LessonContent[]=[
+  {id:'c5-substitute-expressions',section:'5.3',title:'Replace a variable with its whole expression',skill:'substitution-expressions',
+    body:'Substitute means replace with an equal value. The replacement may be a number or a whole expression. Put the whole expression in parentheses, keeping any outside coefficient and sign. Use the OTHER equation so one variable disappears.',
+    example:['Known: x = −2. In 3x + y = 4, replace only x: 3(−2) + y = 4.',
+      'Now let A be y = −x + 4, and B be 2x − 3y = 3.',
+      'The WHOLE expression −x + 4 equals y. Keep the −3 from B outside.',
+      'Replace y in B: 2x − 3(−x + 4) = 3. Only x remains.',
+      'Distribute to both terms: (−3)(−x) = +3x and (−3)(4) = −12. So 2x + 3x − 12 = 3.',
+      'If both equations give y, such as y = x − 2 and y = −2x + 7, set their expressions equal: x − 2 = −2x + 7.'],
+    guidedId:'c5-guided-sub-expressions',support:[
+      'Think of replacement as exchanging equal values. Replace one letter without changing the surrounding operation.',
+      'If y = x + 1, then 2y means 2(x + 1). Both x and 1 must stay inside the parentheses.',
+      'In x + 2y = 7, replace y with x + 1 to get x + 2(x + 1) = 7. Distribute: x + 2x + 2 = 7. Do not leave the +1 outside the multiplication.',
+    ]},
+  {id:'c5-solve-substitution',section:'5.3',title:'Solve a system one substitution move at a time',skill:'substitution-solving',
+    body:'First get x or y alone in one equation if needed. Replace it in the other equation. Distribute, combine like terms, and solve the remaining variable. Keep that value visible, find the other coordinate, then check BOTH original equations.',
+    example:['Original A: 2x + 2y = 10. Original B: x − 2y = −1.',
+      'Divide every term of A by 2: x + y = 5. Subtract y: x = 5 − y, or x = −y + 5.',
+      'Replace x in B with the WHOLE expression: (−y + 5) − 2y = −1.',
+      'Combine: −3y + 5 = −1. Subtract 5: −3y = −6.',
+      'Divide both sides by −3: y = 2. Keep y = 2 visible.',
+      'Use x = −y + 5: x = −2 + 5 = 3. Write the ordered pair (3, 2).',
+      'Check A: 2(3) + 2(2) = 10. Check B: 3 − 2(2) = −1. Both originals are true.',
+    ],guidedId:'c5-guided-sub-solve',support:[
+      'Aim for one letter in the other equation. Solve that easier equation, then come back for the second letter.',
+      'If y = x + 1 and x + y = 5, replace y: x + (x + 1) = 5. So 2x + 1 = 5 and x = 2.',
+      'Keep x = 2. Use y = x + 1 to get y = 3. The pair (2, 3) gives 3 = 2 + 1 and 2 + 3 = 5, so both original equations check.',
+    ]},
+  {id:'c5-choose-method',section:'5.3',title:'Choose a useful starting method',skill:'method-selection',
+    body:'Several methods can solve the same system. Look at its current form: isolated x or y often makes substitution convenient; opposite coefficients help elimination; equations in y = mx + b are ready to graph. Explain why your choice is useful rather than assuming one method is always required.',
+    example:['Look for a useful first move. More than one method may work.',
+      'A: x = 2y − 1; B: 3x + y = 11. Substitution can immediately replace x in B.',
+      'A: 2x + 3y = 11; B: −2x + y = 1. Adding the rows immediately cancels x, making elimination convenient.',
+      'A: y = x − 1; B: y = −x + 3. Both are ready to plot using slope and intercept, making graphing convenient.',
+      'These are starting clues, not absolute rules. Rearranging may make another method convenient too.',
+    ],guidedId:'c5-guided-method',support:[
+      'Ask which useful work has already been done in the way the equations are written.',
+      'A variable already by itself is ready to replace. Opposite coefficients are ready to cancel. Slope-intercept equations are ready to graph.',
+      'For y = x + 1 and 2x + y = 7, substitution is convenient because y can be replaced immediately. Graphing and elimination can also work after suitable steps.',
+    ]},
+];

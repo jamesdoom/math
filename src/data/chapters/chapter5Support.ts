@@ -35,6 +35,41 @@ export const practiceSupport:Record<SkillId,PracticeSupport>={
     example:example('c5-support-finish','back-substitution','A: x + y = 3\nB: −x + y = 1\nKnown: x = 1','Find y from A, then choose the pair in (x, y) order.','(1, 2)','1 + y = 3 gives y = 2. Check B: −1 + 2 = 1.',
       [['(2, 1)','Put x first. x is already known to be 1.'],['(1, −2)','Subtract 1 from 3 to get positive 2.']],['Keep x = 1 in view.','Use 1 + y = 3 to find y.']),
   },
+  'substitution-expressions':{
+    title:'Replace one whole expression',
+    moves:['A says y = x + 1. In B, x + 2y = 5, the y-term is multiplied by 2.',
+      'Put the WHOLE x + 1 in place of y: x + 2(x + 1) = 5.',
+      'Distribute to both terms: x + 2x + 2 = 5. The constant stays inside the multiplication.'],
+    example:example('c5-support-sub-expressions','substitution-expressions','A: y = x + 1\nB: x + 2y = 5',
+      'Which equation replaces the whole y expression in B?', 'x + 2(x + 1) = 5',
+      'Both x and +1 replace y. The original factor 2 multiplies them together.',
+      [['x + 2x + 1 = 5','The factor 2 must multiply the +1 too. Keep the replacement in parentheses.'],
+       ['x + 2(y + 1) = 5','Use x + 1 from A in place of y, so only x remains.']],
+      ['A gives y = x + 1.','Replace y with (x + 1) and keep the coefficient 2 outside.']),
+  },
+  'substitution-solving':{
+    title:'Solve one letter, then find the other',
+    moves:['A: y = x + 1. B: x + y = 5. Replace y to get x + (x + 1) = 5.',
+      'Combine: 2x + 1 = 5. Subtract 1 and divide by 2: x = 2.',
+      'Keep x = 2. Then y = 2 + 1 = 3. Check: 3 = 2 + 1 and 2 + 3 = 5.'],
+    example:example('c5-support-sub-solve','substitution-solving','A: y = x + 1\nB: x + y = 5\nAfter replacing and combining: 2x + 1 = 5',
+      'Subtract 1, then divide by 2. What is x?', 'x = 2',
+      '2x = 4 gives x = 2. This is the first coordinate; you would use it to find y next.',
+      [['x = 3','Subtract 1 first: 5 − 1 = 4, then divide by 2.'],['x = 4','4 is 2x. Divide by the coefficient 2 to find x.']],
+      ['Undo +1 before multiplication by 2.','Solve 2x = 4.']),
+  },
+  'method-selection':{
+    title:'Look for a ready first move',
+    moves:['A: y = x + 1. B: 2x + y = 7. A already gives y by itself.',
+      'Substitution can immediately replace y in B: 2x + (x + 1) = 7.',
+      'This makes substitution convenient. It does not mean other methods are impossible.'],
+    example:example('c5-support-method','method-selection','A: y = x + 1\nB: 2x + y = 7',
+      'Which reason accurately describes a convenient start?', 'Substitution: y is already isolated.',
+      'Use the entire x + 1 in place of y in B. Other methods could also be used after suitable steps.',
+      [['Elimination: the displayed y coefficients are opposites.','Both displayed y coefficients are +1, so adding would not cancel them.'],
+       ['Graphing: both rows are already in y = mx + b form.','B would need rearranging first.']],
+      ['Look at the form of A.','One variable is already by itself.']),
+  },
 };
 export function supportFor(step:ProblemStep){return practiceSupport[step.supportId??step.skill];}
 const successBySkill:Record<SkillId,string>={
@@ -44,5 +79,8 @@ const successBySkill:Record<SkillId,string>={
   'elimination-add-subtract':'You combined matching terms in the equations.',
   'elimination-scaling':'You scaled the whole equation.',
   'back-substitution':'You used the known value to complete the solution.',
+  'substitution-expressions':'You replaced a variable with an equal value.',
+  'substitution-solving':'You used a substitution step toward the checked solution.',
+  'method-selection':'You explained a useful starting method.',
 };
 export function successFor(step:ProblemStep){return step.successMessage??successBySkill[step.skill];}

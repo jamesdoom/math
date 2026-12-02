@@ -11,6 +11,9 @@ export const skillLabels: Record<(typeof skillIds)[number], string> = {
   'elimination-add-subtract': 'Add or subtract to eliminate',
   'elimination-scaling': 'Scale whole equations',
   'back-substitution': 'Find the other variable and check',
+  'substitution-expressions': 'Replace numbers and whole expressions',
+  'substitution-solving': 'Solve systems by substitution',
+  'method-selection': 'Choose and explain a useful method',
 };
 export function mastery(p: SkillProgress) {
   return p.independentAttempts

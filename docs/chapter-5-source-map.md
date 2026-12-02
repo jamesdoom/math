@@ -1,6 +1,6 @@
 # Chapter 5 source map
 
-Active scope: ONLY the two supplied files, four scanned pages in total. Book context supplied by the user: Cengage Big Ideas Algebra 1. The headings on these class notes determine section content; no edition-specific assumptions or additional sections were imported.
+Active scope: ONLY the three supplied files, seven scanned pages in total. Book context supplied by the user: Cengage Big Ideas Algebra 1. The headings on these class notes determine section content; no edition-specific assumptions or additional sections were imported.
 
 ## 5.1 notes pg 1-2.pdf
 
@@ -19,6 +19,16 @@ Active scope: ONLY the two supplied files, four scanned pages in total. Book con
 - Elimination sessions: combine aligned rows, solve one variable, find and check the other.
 - Scaling sessions: multiply whole rows, use the resulting cancellation equation to solve one variable, finish the pair. The scaling lesson breaks the two row multiplications into separate steps.
 
+## 5.3 notes pg 5-7.pdf
+
+- PDF page 1 (handwritten page 5): Solving Systems of Equations by Substitution. The equal-value picture task motivates replacement. Worked examples replace known numbers, replace whole expressions (including when both equations equal y), keep coefficients outside parentheses, solve for one variable, then find the other coordinate.
+- PDF page 2 (handwritten page 6): rearrange an equation to isolate x or y first; distribute a signed coefficient; combine like terms; solve and replace back. The two unworked printed systems establish scope but are not treated as completed answer-key evidence.
+- PDF page 3 (handwritten page 7): review elimination, graphing (including a coincident-line case), and substitution; choose a convenient method and explain its starting advantage. The small cropped material at the top is not inferred or reproduced.
+- App lessons: c5-substitute-expressions, c5-solve-substitution, c5-choose-method.
+- New skills: substitution-expressions, substitution-solving, method-selection. Six original questions per skill, with numeric replacement, whole-expression parentheses, negative distribution, x- and y-isolation, both-y expressions, and full checked pairs.
+- Six substitution short-session sets retain original equations and useful intermediate facts. Three moves: replace the expression, solve the supplied one-variable equation, then find/check the pair. The full lesson separately exercises isolation, replacement, distribution, combining, solving, and checking.
+- Method-choice questions assess an accurate reason for a convenient first move. Other valid methods are explicitly acknowledged; a preference is not taught as the only mathematically permissible method.
+
 ## Mathematical checks and corrections
 
 The app preserves the scope, not copying errors from the key:
@@ -30,6 +40,6 @@ The app preserves the scope, not copying errors from the key:
 
 ## Original content and limits
 
-Six focused lessons have explanation, one-move-at-a-time example, guided practice, and three checkpoint questions. There are 36 original independent items (six per skill), plus six graph, six elimination, and six scaling session sets with three moves each. Simpler support examples are separate from independent evidence.
+Nine focused lessons have explanation, one-move-at-a-time example, guided practice, and three checkpoint questions. There are 54 original independent items (six per skill), plus six sets each for graphing, elimination, scaling, and substitution, with three moves per set. Simpler support examples are separate from independent evidence.
 
-No worksheet collection or scans are reproduced. No later sections, substitution as a separate solving method, word-problem unit, graphing inequalities, or advanced/degenerate elimination cases are taught. Replacing a known value into an original equation is taught only as the finishing step shown in 5.2. Previous curriculum is recoverable in Git history; previous chapter browser-storage keys are never overwritten. Private source PDFs and verification renders stay out of commits.
+No worksheet collection or scans are reproduced. No sections after 5.3, word-problem unit, graphing inequalities, or advanced/degenerate algebra cases are added. The 5.1/5.2 lesson, question, and session IDs stay stable. Adding the three 5.3 skills initializes only those missing rows in existing v1 Chapter 5 progress; scores, XP, completed lessons, positions, misconceptions, and first-answer evidence remain intact. Old six-question mixed rounds remain valid; newly created mixed rounds cover nine skills. Earlier chapter keys are never overwritten. Private source PDFs and verification renders stay out of commits.

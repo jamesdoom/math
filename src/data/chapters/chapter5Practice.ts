@@ -1,30 +1,12 @@
 import type { GraphSpec, PracticeProblem } from '../../types/practice';
 import { skillIds, type SkillId } from '../../types/progress';
+import { section53Problems } from './chapter53Practice';
 import { equation, formatNumber } from '../../utils/linear';
 import { combineEquations, formatPoint, formatStandard, formatSystem, lineEquation, satisfies, scaleEquation, slopeIntercept, solveSystem, type LinearSystem } from '../../utils/systems';
 export const practiceSkills = skillIds;
 export type PracticeSkill = SkillId;
-export function withSystem(problem: PracticeProblem, system: LinearSystem): PracticeProblem {
-  return { ...problem, steps: problem.steps.map(step => ({ ...step, system,
-    expression: step.expression.replace(formatSystem(system), '').trim(),
-  })) };
-}
-export function question(
-  id: string, skill: SkillId, expression: string, prompt: string, answer: string,
-  explanation: string, wrong: [string, string][], hints: string[], graph?: GraphSpec,
-): PracticeProblem {
-  const choices = [{ id: 'correct', label: answer }, ...wrong.map(([label, feedback], i) => ({
-    id: 'error' + i, label, misconception: { id: skill + ':' + id + ':error' + i, feedback },
-  }))];
-  const offset = Array.from(id).reduce((sum, c) => sum + c.charCodeAt(0), 0) % choices.length;
-  return {
-    id, topicId: skill, prompt: 'One decision at a time. Help is available.', problemType: 'system',
-    difficulty: 'introductory', mode: 'independent', answer, explanation,
-    steps: [{ id: 'check', skill, expression, prompt, answer: 'correct', explanation,
-      choices: [...choices.slice(offset), ...choices.slice(0, offset)], hints: hints.map(text => ({ text })), graph }],
-    workedSolution: [expression, ...hints, explanation],
-  };
-}
+import { question, withSystem } from './practiceBuilders';
+export { question, withSystem } from './practiceBuilders';
 function fromLines(m1: number, b1: number, m2: number, b2: number): LinearSystem {
   return { first: { a: -m1, b: 1, c: b1 }, second: { a: -m2, b: 1, c: b2 } };
 }
@@ -141,5 +123,6 @@ export const independentProblems: PracticeProblem[] = [...solutionProblems,...gr
   ...eliminationProblems.map((p,i)=>withSystem(p,eliminationCases[i])),
   ...scalingProblems.map((p,i)=>withSystem(p,scalingCases[i])),
   ...backProblems.map((p,i)=>withSystem(p,eliminationCases[i])),
+  ...section53Problems,
 ];
 export const independentProblemMap: Record<string,PracticeProblem> = Object.fromEntries(independentProblems.map(p=>[p.id,p]));

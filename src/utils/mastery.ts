@@ -1,3 +1,4 @@
+import { examLabels } from '../data/chapters/examReview';
 import {
   skillIds,
   type SkillProgress,
@@ -5,6 +6,7 @@ import {
   type MasteryState,
 } from "../types/progress";
 export const skillLabels: Record<(typeof skillIds)[number], string> = {
+  ...examLabels,
   'system-solutions': 'Check a pair in both equations',
   'graphing-systems': 'Solve systems by graphing',
   'solution-count': 'One, no, or infinitely many solutions',

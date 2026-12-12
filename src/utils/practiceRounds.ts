@@ -4,7 +4,7 @@ import {
   practiceSkills,
   type PracticeSkill,
 } from "../data/chapters/chapter5Practice";
-import { legacySkillIds, type StudentProgress } from "../types/progress";
+import { legacySkillIds, section53SkillIds, type StudentProgress } from "../types/progress";
 export type PracticeSelection = PracticeSkill | "mixed";
 export interface PracticeRound {
   version: 1;
@@ -46,7 +46,7 @@ export function createRound(
     version: 1,
     id,
     selection,
-    problemIds: shuffle(chosen, random).map((p) => p.id),
+    problemIds: shuffle(chosen, random).slice(0, selection === 'mixed' ? 6 : 3).map((p) => p.id),
     index: 0,
   };
 }
@@ -66,7 +66,7 @@ export function parseRound(raw: string | null): PracticeRound | null {
       ) ||
       !Array.isArray(p.problemIds) ||
       !(p.selection === 'mixed'
-        ? p.problemIds.length === legacySkillIds.length || p.problemIds.length === practiceSkills.length
+        ? p.problemIds.length === legacySkillIds.length || p.problemIds.length === 9 || p.problemIds.length === practiceSkills.length
         : p.problemIds.length === 3) ||
       !p.problemIds.every(
         (id) =>
@@ -89,12 +89,14 @@ export function parseRound(raw: string | null): PracticeRound | null {
     const problemIds: string[] = p.problemIds;
     if (
       p.selection === "mixed" &&
-      !(problemIds.length === legacySkillIds.length ? legacySkillIds : practiceSkills).every(
+      (problemIds.length === 6
+        ? new Set(problemIds.map(id=>independentProblemMap[id].steps[0].skill)).size !== 6
+        : !(problemIds.length === 9 ? [...legacySkillIds,...section53SkillIds] : practiceSkills).every(
         (skill) =>
           problemIds.filter(
             (id) => independentProblemMap[id].steps[0].skill === skill,
           ).length === 1,
-      )
+      ))
     )
       return null;
     return p as unknown as PracticeRound;

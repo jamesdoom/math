@@ -1,11 +1,13 @@
+import { examProblems, examLabels, type ExamSkill } from './examReview';
 import type { Point, PracticeProblem } from '../../types/practice';
 import { graphCases, eliminationCases, scalingCases, question, systemGraph, withSystem, type EliminationCase } from './chapter5Practice';
 import { combineEquations, formatPoint, formatStandard, formatSystem, lineEquation, scaleEquation, slopeIntercept, solveSystem } from '../../utils/systems';
 import { formatNumber } from '../../utils/linear';
 import { substitutionSessions } from './chapter53Sessions';
-export const sessionKinds = ['graph', 'elimination', 'scaling', 'substitution'] as const;
+export const sessionKinds = ['graph', 'elimination', 'scaling', 'substitution', 'word-systems', 'inequality-points', 'inequality-graphs', 'inequality-rewrite', 'inequality-models', 'inequality-systems', 'inequality-regions', 'constraint-models'] as const;
 export type SessionKind = (typeof sessionKinds)[number];
 export const sessionInfo: Record<SessionKind, { title: string; start: string; practiced: string[] }> = {
+  ...Object.fromEntries(Object.entries(examLabels).map(([kind,title])=>[kind,{title,start:'Start with one small decision.',practiced:['Reading the condition','Making a decision','Checking and explaining the result']}])) as Record<ExamSkill,{title:string;start:string;practiced:string[]}>,
   graph: { title: '5.1 · Find where two lines meet', start: 'Start by finding the first line’s y-axis crossing.',
     practiced: ['Plotting line A', 'Plotting line B while keeping A visible', 'Finding the point shared by both lines'] },
   elimination: { title: '5.2 · Eliminate one variable', start: 'Start by combining aligned equations.',
@@ -91,6 +93,7 @@ function algebraSession(s: EliminationCase, i: number, scaling: boolean): Practi
   return [first,second,last].map(problem=>withSystem(problem,s));
 }
 export const sessionSets: Record<SessionKind,PracticeProblem[][]> = {
+  ...Object.fromEntries(Object.keys(examLabels).map(kind=>[kind,[0,1].map(set=>examProblems.filter(p=>p.steps[0].skill===kind).slice(set*3,set*3+3).map(p=>({...p,id:p.id+'-session',mode:'guided' as const})))])) as Record<ExamSkill,PracticeProblem[][]>,
   graph:graphSessions,
   elimination:eliminationCases.map((s,i)=>algebraSession(s,i,false)),
   scaling:scalingCases.map((s,i)=>algebraSession(s,i,true)),

@@ -38,7 +38,7 @@ test('replacement and negative distribution keep the full expression, coefficien
 test('new lessons cover expression replacement, a granular full solve, and nonexclusive method choice',()=>{
  const section=lessons.filter(l=>l.section==='5.3');assert.equal(section.length,3);
  assert.deepEqual(section.map(l=>l.id),['c5-substitute-expressions','c5-solve-substitution','c5-choose-method']);
- assert.ok(section.every(l=>l.source.includes('5.3 notes pg 5-7.pdf')));
+ assert.ok(section.every(l=>l.source.includes('pages 5–7')));
  assert.equal(guidedProblems.find(p=>p.id==='c5-guided-sub-solve')?.steps.length,7);
  assert.equal(section53Problems.length,18);for(const skill of section53SkillIds)assert.equal(section53Problems.filter(p=>p.steps[0].skill===skill).length,6);
  assert.equal(methodCases.filter(c=>c.method==='Graphing').length,2);assert.equal(methodCases.filter(c=>c.method==='Elimination').length,2);assert.equal(methodCases.filter(c=>c.method==='Substitution').length,2);
@@ -65,12 +65,12 @@ test('an actual six-skill v1 save upgrades in place without losing scores, XP, I
  // Missing legacy fields remain corruption, rather than being silently invented.
  const corrupt={...old,skills:{...old.skills,'system-solutions':null}};assert.deepEqual(parseProgress(JSON.stringify(corrupt)),emptyProgress());
 });
-test('unfinished and finished six-question mixed rounds resume unchanged, while new rounds cover nine skills',()=>{
+test('unfinished and finished six-question mixed rounds resume unchanged, while new rounds sample six exam skills',()=>{
  const ids=legacySkillIds.map(skill=>independentProblems.find(p=>p.steps[0].skill===skill)!.id);
  const old={version:1,id:'saved-mixed',selection:'mixed',problemIds:ids,index:2};assert.deepEqual(parseRound(JSON.stringify(old)),old);
  assert.equal(parseRound(JSON.stringify({...old,index:6}))?.index,6);
- assert.equal(createRound('mixed',{},'new').problemIds.length,9);
- assert.equal(parseRound(JSON.stringify({...old,problemIds:[...ids.slice(0,5),'c5-sub-expression-0']})),null);
+ assert.equal(createRound('mixed',{},'new').problemIds.length,6);
+ assert.equal(parseRound(JSON.stringify({...old,problemIds:[...ids.slice(0,5),'c5-sub-expression-0']}))?.problemIds.length,6);
  const focused={...old,selection:'system-solutions',problemIds:['c5-pair-0','c5-pair-1','c5-pair-2'],index:1};assert.deepEqual(parseRound(JSON.stringify(focused)),focused);
  const savedSession=createSession(3,3,'scaling');savedSession.completed=1;assert.deepEqual(parseSession(JSON.stringify(savedSession)),savedSession);
 });

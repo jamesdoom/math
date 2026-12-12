@@ -18,9 +18,9 @@ export function Dashboard() {
   return (
     <div className="start-page">
       <section className="start-card" aria-labelledby="start-title">
-        <span className="eyebrow">CHAPTER 5 · SYSTEMS OF EQUATIONS</span>
+        <span className="eyebrow">EXAM REVIEW · SYSTEMS AND INEQUALITIES</span>
         <h1 id="start-title">{finished ? "You’re done for today." : "One small step today."}</h1>
-        <p className="start-intro">{finished ? "Your session is complete. You can stop here." : "Find one pair that works in both equations."}</p>
+        <p className="start-intro">{finished ? "Your session is complete. You can stop here." : "Choose one small part of your exam review."}</p>
         <div className="start-task">
           <span className="eyebrow">{finished ? "SESSION COMPLETE" : "YOUR SHORT SESSION"}</span>
           <h2>{sessionInfo[session?.kind ?? 'graph'].title}</h2>
@@ -47,7 +47,7 @@ export function Dashboard() {
       <details className="start-details">
         <summary>Choose another activity</summary>
         <div className="start-details-body start-alternatives">
-          <Link className="text-link" to="/chapter/5">Browse Chapter 5 lessons</Link>
+          <Link className="text-link" to="/chapter/5">Browse exam review lessons</Link>
           <Link className="text-link" to="/practice">Choose independent practice</Link>
           {sessionKinds.map(kind => <Link key={kind} className="text-link" to={'/session?activity='+kind}>{sessionInfo[kind].title}</Link>)}
         </div>

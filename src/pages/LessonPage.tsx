@@ -19,7 +19,7 @@ export function LessonPage() {
   ) : (
     <>
       <h1>Lesson not found</h1>
-      <Link to="/chapter/5">Explore Chapter 5</Link>
+      <Link to="/chapter/5">Explore exam review</Link>
     </>
   );
 }
@@ -51,7 +51,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
     <>
       <div className="lesson-heading">
         <Link className="text-link" to="/chapter/5">
-          ← Chapter 5
+          ← Exam review
         </Link>
         <span className="muted">
           {Math.min(position + 1, lesson.steps.length)} / {lesson.steps.length}{" "}

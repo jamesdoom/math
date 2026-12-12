@@ -1,3 +1,5 @@
+> Historical seven-page coverage. The current active scope is documented in [the 22-page exam packet map](exam-packet-source-map.md).
+
 # Chapter 5 source map
 
 Active scope: ONLY the three supplied files, seven scanned pages in total. Book context supplied by the user: Cengage Big Ideas Algebra 1. The headings on these class notes determine section content; no edition-specific assumptions or additional sections were imported.

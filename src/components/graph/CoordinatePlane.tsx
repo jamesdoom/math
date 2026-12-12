@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { GraphSpec, Point } from "../../types/practice";
 import { graphBounds, lineEndpoints, curveValue } from "../../utils/linear";
+import { clipRegion } from '../../utils/inequalities';
 export function CoordinatePlane({ spec, pointChoices, onSelect, disabled, selected }: {
   spec: GraphSpec;
   pointChoices?: { choiceId: string; point: Point; label: string }[];
@@ -45,6 +46,8 @@ export function CoordinatePlane({ spec, pointChoices, onSelect, disabled, select
     ? lineEndpoints(spec.secondLine.slope, spec.secondLine.intercept, drawingBounds)
     : [];
   const model = spec.model;
+  const rectangle = [{x:xMin,y:yMin},{x:xMax,y:yMin},{x:xMax,y:yMax},{x:xMin,y:yMax}];
+  const region = (spec.inequalities ?? []).reduce(clipRegion, rectangle);
   const curve =
     model.kind === "curve"
       ? Array.from({ length: 121 }, (_, i) => {
@@ -91,6 +94,8 @@ export function CoordinatePlane({ spec, pointChoices, onSelect, disabled, select
             <path d="M0 0 L10 5 L0 10Z" fill="var(--point)" />
           </marker>
         </defs>
+        {spec.inequalities && region.length > 2 && <polygon
+          points={region.map(p=>`${px(p.x)},${py(p.y)}`).join(' ')} fill="var(--accent)" opacity="0.22" />}
         {xs.map((x) => (
           <g key={"x" + x}>
             <line
@@ -126,6 +131,14 @@ export function CoordinatePlane({ spec, pointChoices, onSelect, disabled, select
           <line className="graph-axis" x1="50" x2="450" y1={py(0)} y2={py(0)} />
         )}
         <g clipPath={"url(#" + id + "clip)"}>
+          {spec.inequalities?.map((row,i)=>{
+            const ends = row.b === 0
+              ? [{x:row.c/row.a,y:yMin},{x:row.c/row.a,y:yMax}]
+              : lineEndpoints(-row.a/row.b,row.c/row.b,bounds);
+            return ends.length===2 && <line key={i} x1={px(ends[0].x)} y1={py(ends[0].y)}
+              x2={px(ends[1].x)} y2={py(ends[1].y)} stroke="var(--accent)" strokeWidth="3"
+              strokeDasharray={row.relation.length===1?'9 6':undefined} />;
+          })}
           {endpoints.length === 2 && (
             <line
               className="graph-line"

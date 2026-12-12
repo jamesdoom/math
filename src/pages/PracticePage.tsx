@@ -56,14 +56,14 @@ export function PracticePage() {
         ← My learning
       </Link>
       <div className="page-heading practice-heading">
-        <span className="eyebrow">CHAPTER 05 · KEEP BUILDING</span>
+        <span className="eyebrow">EXAM REVIEW · KEEP BUILDING</span>
         <h1>
           Practice a little.
           <br />
           <span>Understand a little more.</span>
         </h1>
         <p>
-          Sections 5.1–5.3. Start with one move, then solve a system.
+          Systems and inequalities from your exam packet. Choose one skill for a short round.
         </p>
       </div>
       {saveError && (
@@ -77,7 +77,7 @@ export function PracticePage() {
           <section className="lesson-banner">
             <div>
               <span className="tag">START SMALL</span>
-              <h2>Build a system solution one piece at a time</h2>
+              <h2>Build an answer one piece at a time</h2>
               <p>Use the guided learning path before trying a whole problem.</p>
             </div>
             <Link className="primary" to={"/lesson/" + lessons[0].id}>
@@ -87,8 +87,8 @@ export function PracticePage() {
           <section className="lesson-banner">
             <div>
               <span className="tag">A LITTLE OF EVERYTHING</span>
-              <h2>Connect the chapter skills</h2>
-              <p>{practiceSkills.length} problems · 1 per skill · clues available</p>
+              <h2>Connect the exam skills</h2>
+              <p>6 problems · 6 different skills · clues available</p>
             </div>
             <button className="primary" onClick={() => start("mixed")}>
               Start mixed practice →
@@ -133,7 +133,7 @@ export function PracticePage() {
           {complete ? (
             <>
               <span className="tag">ROUND COMPLETE</span>
-              <h2>{round.selection === 'mixed' ? 'You practiced system-solving skills.' : `You practiced: ${skillLabels[round.selection]}`}</h2>
+              <h2>{round.selection === 'mixed' ? 'You practiced exam review skills.' : `You practiced: ${skillLabels[round.selection]}`}</h2>
               <p>Using help is part of learning. You can stop here.</p>
               <details className="start-details">
                 <summary>View practice details</summary>

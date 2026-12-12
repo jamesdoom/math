@@ -3,3 +3,7 @@ dist/
 .verification/
 
 *.pdf
+
+# Private exam source photos
+*.jpg
+*.jpeg

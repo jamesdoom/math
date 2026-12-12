@@ -1,3 +1,4 @@
+import { examSupport, examLabels } from './examReview';
 import type { PracticeProblem, ProblemStep } from '../../types/practice';
 import type { SkillId } from '../../types/progress';
 import { question, systemGraph } from './chapter5Practice';
@@ -5,6 +6,7 @@ export interface PracticeSupport { title:string; moves:string[]; example:Practic
 const small={first:{a:-1,b:1,c:0},second:{a:1,b:1,c:2}};
 const example=(...args:Parameters<typeof question>)=>({...question(...args),mode:'guided' as const});
 export const practiceSupport:Record<SkillId,PracticeSupport>={
+  ...examSupport,
   'system-solutions':{
     title:'One pair, two checks',moves:['A: y = x. B: y = −x + 2. Test (1, 1).','A is true: 1 = 1. Keep the same x and y.','B is true: 1 = −1 + 2. The pair works in both.'],
     example:example('c5-support-pair','system-solutions','A: y = x\nB: y = −x + 2\nTest (1, 1).','Which equations does this pair make true?','Both equations','A gives 1 = 1. B gives 1 = −1 + 2 = 1. A solution must pass both checks.',
@@ -73,6 +75,7 @@ export const practiceSupport:Record<SkillId,PracticeSupport>={
 };
 export function supportFor(step:ProblemStep){return practiceSupport[step.supportId??step.skill];}
 const successBySkill:Record<SkillId,string>={
+  ...examLabels,
   'system-solutions':'You checked the same pair in the equations.',
   'graphing-systems':'You used the graphing step for this system.',
   'solution-count':'You identified how many solutions the system has.',

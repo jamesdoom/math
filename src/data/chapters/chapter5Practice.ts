@@ -1,3 +1,4 @@
+import { examProblems } from './examReview';
 import type { GraphSpec, PracticeProblem } from '../../types/practice';
 import { skillIds, type SkillId } from '../../types/progress';
 import { section53Problems } from './chapter53Practice';
@@ -123,6 +124,6 @@ export const independentProblems: PracticeProblem[] = [...solutionProblems,...gr
   ...eliminationProblems.map((p,i)=>withSystem(p,eliminationCases[i])),
   ...scalingProblems.map((p,i)=>withSystem(p,scalingCases[i])),
   ...backProblems.map((p,i)=>withSystem(p,eliminationCases[i])),
-  ...section53Problems,
+  ...section53Problems, ...examProblems,
 ];
 export const independentProblemMap: Record<string,PracticeProblem> = Object.fromEntries(independentProblems.map(p=>[p.id,p]));

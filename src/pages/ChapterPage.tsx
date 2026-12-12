@@ -6,14 +6,13 @@ export function ChapterPage() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">CHAPTER 05 · YOUR ROADMAP</span>
-        <h1>Systems of Equations</h1>
+        <span className="eyebrow">EXAM PACKET · YOUR ROADMAP</span>
+        <h1>{chapter5.title}</h1>
         <p>{chapter5.description}</p>
       </div>
       <aside className="callout">
-        Start with one pair and two checks. Then find shared points on graphs,
-        eliminate a variable using aligned equations, or replace an equal expression.
-        This path follows the supplied notes for sections 5.1–5.3.
+        Follow the packet in five groups. Each lesson explains one idea, shows a worked example,
+        and offers guided help before three short checks. Earlier progress is kept.
       </aside>
       <div className="topic-grid">
         {chapter5.topics.map((topic, index) => (

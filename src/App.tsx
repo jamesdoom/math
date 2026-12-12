@@ -20,7 +20,7 @@ function Shell() {
           <NavLink to="/" end>
             My learning
           </NavLink>
-          <NavLink to="/chapter/5">Chapter 5</NavLink>
+          <NavLink to="/chapter/5">Exam review</NavLink>
           <NavLink to="/practice">Practice</NavLink>
           <NavLink to="/preferences">Settings</NavLink>
         </nav>
@@ -51,7 +51,7 @@ function Shell() {
         </Routes>
       </main>
       <footer>
-        <span>Algebra Lab · Chapter 5</span>
+        <span>Algebra Lab · Exam review</span>
         <span>Understand the why. Build the confidence.</span>
         <span>Saved on this browser</span>
       </footer>

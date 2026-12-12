@@ -16,6 +16,7 @@ export type GraphModel =
     }
   | { kind: "points"; points: Point[] };
 export interface GraphSpec {
+  inequalities?: { a: number; b: number; c: number; relation: '<' | '<=' | '>' | '>=' }[];
   secondLine?: { slope: number; intercept: number };
   domain?: { min: number; max: number };
   slopeTriangle?: boolean;
